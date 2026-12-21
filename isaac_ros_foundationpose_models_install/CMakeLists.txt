@@ -22,6 +22,14 @@ ament_auto_find_build_dependencies()
 install_isaac_ros_asset(install_foundationpose_models)
 install(PROGRAMS asset_scripts/install_foundationpose_models.sh DESTINATION lib/${PROJECT_NAME})
 
+if(BUILD_TESTING)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME foundationpose_engine_install_test
+    COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/test/test_engine_install.py
+      ${CMAKE_CURRENT_SOURCE_DIR}/asset_scripts/install_foundationpose_models.sh)
+endif()
+
 # Embed versioning information into installed files
 ament_index_get_resource(ISAAC_ROS_COMMON_CMAKE_PATH isaac_ros_common_cmake_path isaac_ros_common)
 include("${ISAAC_ROS_COMMON_CMAKE_PATH}/isaac_ros_common-version-info.cmake")
