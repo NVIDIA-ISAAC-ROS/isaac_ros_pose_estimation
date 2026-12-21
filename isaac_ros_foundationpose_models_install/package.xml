@@ -21,7 +21,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>isaac_ros_foundationpose_models_install</name>
-  <version>5.1.0</version>
+  <version>5.2.0</version>
   <description>Scripts to download and convert FoundationPose models for Isaac ROS</description>
 
   <maintainer email="isaac-ros-maintainers@nvidia.com">Isaac ROS Maintainers</maintainer>
@@ -32,6 +32,8 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
 
   <build_depend>isaac_ros_common</build_depend>
+
+  <test_depend>python3</test_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
